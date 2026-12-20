@@ -7,6 +7,7 @@
   --color-brand-red-hover: #6a130f;
   --color-brand-green: #1d5a27;
   --color-brand-green-hover: #154420;
+  --color-on-brand: #ffffff; /* text and icons on red/green backgrounds */
 
   --color-cream: #f6f1e7;
   --color-surface: #ffffff;

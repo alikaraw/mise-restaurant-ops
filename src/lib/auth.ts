@@ -18,8 +18,11 @@ export function homePathFor(role: Role) {
   return role === 'warehouse' ? '/requests' : '/'
 }
 
-/** Reads the signed-in user's own profile (RLS only allows their own row). */
-export async function getProfile(userId: string): Promise<Profile | null> {
+/**
+ * Reads the user's own profile (RLS only allows their own row).
+ * Keeps "no profile" (null) apart from "the server failed" (failed: true).
+ */
+async function fetchProfile(userId: string): Promise<{ profile: Profile | null; failed: boolean }> {
   const { data, error } = await supabase
     .from('profiles')
     .select('id, username, full_name, role')
@@ -27,8 +30,13 @@ export async function getProfile(userId: string): Promise<Profile | null> {
     .eq('is_active', true)
     .maybeSingle()
 
-  if (error) return null
-  return data as Profile | null
+  return { profile: (data as Profile | null) ?? null, failed: Boolean(error) }
+}
+
+/** The signed-in user's profile, or null if there is none or it couldn't be read. */
+export async function getProfile(userId: string): Promise<Profile | null> {
+  const { profile } = await fetchProfile(userId)
+  return profile
 }
 
 /**
@@ -45,22 +53,25 @@ export async function signInWithUsername(
   // Must be set before signing in, so the session is saved in the right place.
   setRememberMe(remember)
 
-  const { data: email, error: lookupError } = await supabase.rpc('get_login_email', {
-    p_username: username,
-  })
+  const { data: email, error: lookupError } = await supabase.rpc('get_login_email', {p_username: username,})
+
   if (lookupError) return { ok: false, reason: 'unknown' }
+
   // Unknown or inactive username: same answer as a wrong password, so we don't reveal which one was wrong.
   if (!email) return { ok: false, reason: 'invalid' }
 
   const { data, error: signInError } = await supabase.auth.signInWithPassword({ email, password })
+  
   if (signInError) {
     return { ok: false, reason: signInError.code === 'invalid_credentials' ? 'invalid' : 'unknown' }
   }
 
-  const profile = await getProfile(data.user.id)
+  const { profile, failed } = await fetchProfile(data.user.id)
+  
   if (!profile) {
     await supabase.auth.signOut()
-    return { ok: false, reason: 'invalid' }
+    // Server error (e.g. missing permission) → 'unknown'. No active profile → same as a wrong password.
+    return { ok: false, reason: failed ? 'unknown' : 'invalid' }
   }
 
   return { ok: true, profile }

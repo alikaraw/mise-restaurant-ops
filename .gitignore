@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+runVite.bat
+CLAUDE.md
+PAGES.md

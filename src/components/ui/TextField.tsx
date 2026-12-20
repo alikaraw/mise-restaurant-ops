@@ -4,7 +4,6 @@ import PasswordInput from './PasswordInput'
 
 type TextFieldProps = ComponentProps<'input'> & {
   label: string
-  /** Optional element on the end side of the label row, e.g. a "forgot password" link */
   labelAction?: ReactNode
   error?: string
 }

@@ -22,14 +22,12 @@ function sessionStore(): Storage {
 const authStorage = {
   getItem: (key: string) => sessionStore().getItem(key),
   setItem: (key: string, value: string) => sessionStore().setItem(key, value),
-  // On sign-out, clear both places so nothing is left behind.
   removeItem: (key: string) => {
     localStorage.removeItem(key)
     sessionStorage.removeItem(key)
   },
 }
 
-// The one Supabase client the whole app uses.
 export const supabase = createClient(supabaseUrl, supabaseKey, {
   auth: { storage: authStorage },
 })
