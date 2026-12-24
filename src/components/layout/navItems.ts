@@ -39,7 +39,7 @@ export const navGroups: NavGroup[] = [
   {
     label: 'צוות',
     items: [
-      { label: 'עובדים', to: '/workers', icon: Users, area: 'workers' },
+      { label: 'עובדים', to: '/workers', icon: Users, area: 'staff' },
       { label: 'לוח עבודה', to: '/schedule', icon: CalendarDays, area: 'schedule' },
       { label: 'טיפים', to: '/tips', icon: CreditCard, area: 'tips' },
     ],

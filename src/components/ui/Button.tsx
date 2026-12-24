@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 
-type ButtonVariant = 'primary' | 'secondary' | 'outline'
-type ButtonSize = 'md' | 'lg'
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'neutral'
+type ButtonSize = 'md' | 'cta' | 'lg'
 
 type ButtonProps = ComponentProps<'button'> & {
   variant?: ButtonVariant
@@ -9,14 +9,18 @@ type ButtonProps = ComponentProps<'button'> & {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-red text-white hover:bg-brand-red-hover focus-visible:outline-brand-red',
-  secondary: 'bg-brand-green text-white hover:bg-brand-green-hover focus-visible:outline-brand-green',
+  primary: 'bg-brand-red text-on-brand hover:bg-brand-red-hover focus-visible:outline-brand-red',
+  secondary: 'bg-brand-green text-on-brand hover:bg-brand-green-hover focus-visible:outline-brand-green',
   outline:
     'border-2 border-brand-green bg-surface text-brand-green hover:bg-brand-green/5 focus-visible:outline-brand-green',
+  // Quiet secondary action, e.g. "ביטול"
+  neutral: 'border border-border bg-surface text-ink hover:bg-cream focus-visible:outline-brand-green',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
   md: 'min-h-11 px-5 text-base font-semibold',
+  // The main action in a page header: 44px on phones, 48px from lg
+  cta: 'min-h-11 px-4 text-base font-medium lg:min-h-12 lg:px-5 lg:text-[17px]',
   lg: 'min-h-13 px-6 text-lg font-medium',
 }
 

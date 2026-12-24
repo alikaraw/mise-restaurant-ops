@@ -9,7 +9,8 @@ import type { Role } from './auth'
 /** A part of the app: usually one sidebar item and its pages. */
 export type Area =
   | 'home'
-  | 'workers'
+  | 'staff'
+  | 'wages'
   | 'schedule'
   | 'tips'
   | 'reports'
@@ -27,7 +28,8 @@ export type Area =
 // Which roles may open each area. For now: the owner sees everything, the warehouse only requests.
 const allowedRoles: Record<Area, Role[]> = {
   home: ['owner'],
-  workers: ['owner'],
+  staff: ['owner'],
+  wages: ['owner'], // pay: separate from staff, so a future manager role can see workers without pay
   schedule: ['owner'],
   tips: ['owner'],
   reports: ['owner'],

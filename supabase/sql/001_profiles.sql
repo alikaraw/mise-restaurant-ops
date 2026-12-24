@@ -22,6 +22,12 @@ create policy "Users can read their own profile"
   to authenticated
   using ((select auth.uid()) = id);
 
+-- Table access. Postgres checks two locks before returning a row:
+--   1. GRANT - may this role touch the table at all?
+--   2. RLS   - which rows may it see? (the policy above: only your own)
+-- New Supabase projects don't grant table access to browser roles automatically.
+grant select on public.profiles to authenticated;
+
 -- 3. Login helper: username -> email, so the app can call signInWithPassword.
 --    "security definer" runs it with the owner's rights, so it can read auth.users,
 --    but it only ever returns one email, and only for an active user.

@@ -5,6 +5,8 @@ import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import PlaceholderPage from './pages/PlaceholderPage'
 import RequestsPage from './pages/RequestsPage'
+import TipsPage from './pages/TipsPage'
+import WorkersPage from './pages/WorkersPage'
 
 export default function App() {
   return (
@@ -19,9 +21,9 @@ export default function App() {
             {/* Owner only. Placeholders get replaced by real pages one by one. */}
             <Route element={<ProtectedRoute roles={['owner']} />}>
               <Route path="/" element={<HomePage />} />
-              <Route path="/workers" element={<PlaceholderPage title="עובדים" />} />
+              <Route path="/workers" element={<WorkersPage />} />
               <Route path="/schedule" element={<PlaceholderPage title="לוח עבודה" />} />
-              <Route path="/tips" element={<PlaceholderPage title="טיפים" />} />
+              <Route path="/tips" element={<TipsPage />} />
               <Route path="/reports" element={<PlaceholderPage title="דוחות" />} />
               <Route path="/menu" element={<PlaceholderPage title="תפריט ומחירים" />} />
               <Route path="/inventory" element={<PlaceholderPage title="מחסן" />} />

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Outlet } from 'react-router-dom'
+import { ToastProvider } from '../ui/Toast'
 import MobileTopBar from './MobileTopBar'
 import Sidebar from './Sidebar'
 
@@ -52,7 +53,10 @@ export default function AppLayout() {
         <MobileTopBar isMenuOpen={isMenuOpen} onMenuClick={() => setIsMenuOpen(true)} />
 
         <main className="flex-1 px-4 py-6 lg:px-12 lg:py-10">
-          <Outlet />
+          {/* Pages can call useToast() to show a short message like "העובד נשמר" */}
+          <ToastProvider>
+            <Outlet />
+          </ToastProvider>
         </main>
       </div>
 

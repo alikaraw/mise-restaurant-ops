@@ -11,12 +11,12 @@ type PageHeaderProps = {
 export default function PageHeader({ title, subtitle, actions }: PageHeaderProps) {
   return (
     // flex-wrap: on a narrow screen the actions drop below the title instead of squeezing it
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 lg:mb-8">
+    <header className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
       <title>{`${title} – Mise`}</title>
 
       <div className="min-w-0">
         <h1 className="font-heading text-[26px] leading-tight font-bold text-brand-red lg:text-[32px]">{title}</h1>
-        {subtitle && <p className="mt-1 text-base text-muted">{subtitle}</p>}
+        {subtitle && <p className="mt-1 text-sm text-muted lg:text-base">{subtitle}</p>}
       </div>
 
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
