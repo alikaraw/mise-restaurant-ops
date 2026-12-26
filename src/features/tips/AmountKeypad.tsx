@@ -11,7 +11,7 @@ type AmountKeypadProps = {
   listenToKeyboard: boolean
 }
 
-const QUICK_AMOUNTS = ['10', '20', '30', '50']
+const QUICK_AMOUNTS = ['5', '10', '15', '20']
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'backspace']
 
 /**

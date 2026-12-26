@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import UserAvatar from '../../components/ui/UserAvatar'
 import { maskIdNumber } from '../../lib/israeliId'
 import { PayAmount, PayTypePill, StatusPill } from './WorkerBadges'
@@ -59,9 +60,12 @@ export default function WorkersTable({ workers, showPay, onEdit }: WorkersTableP
                     <div className="flex items-center gap-3">
                       <UserAvatar name={worker.display_name} size={40} muted={!worker.active} />
                       <div className="min-w-0">
-                        <p className={`truncate text-base font-bold ${worker.active ? '' : 'text-muted'}`}>
+                        <Link
+                          to={`/workers/${worker.id}`}
+                          className={`block truncate text-base font-bold hover:text-brand-red hover:underline focus-visible:outline-2 focus-visible:outline-brand-green ${worker.active ? '' : 'text-muted'}`}
+                        >
                           {worker.display_name}
-                        </p>
+                        </Link>
                         <p className="truncate text-sm text-muted">{`${worker.first_name} ${worker.last_name}`}</p>
                       </div>
                     </div>

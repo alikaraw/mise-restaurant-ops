@@ -14,7 +14,7 @@ type WorkerTipGridProps = {
 
 /**
  * One big card per worker: tap → add a tip.
- * For now it shows every active worker. Once the Schedule exists, only those marked "עבד" that day.
+ * The page decides who is shown: active workers the schedule doesn't mark as absent that day.
  */
 export default function WorkerTipGrid({ workers, totals, onAdd }: WorkerTipGridProps) {
   if (workers === null) {
@@ -30,7 +30,7 @@ export default function WorkerTipGrid({ workers, totals, onAdd }: WorkerTipGridP
   if (workers.length === 0) {
     return (
       <div className="flex flex-col items-center gap-2 rounded-2xl border border-divider bg-surface p-6 text-center">
-        <p className="text-base text-muted">אין עובדים פעילים.</p>
+        <p className="text-base text-muted">אין עובדים להצגה.</p>
         <Link to="/workers" className="flex min-h-11 items-center font-semibold text-brand-red hover:underline">
           לדף העובדים
         </Link>

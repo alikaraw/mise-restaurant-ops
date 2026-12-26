@@ -97,7 +97,7 @@ export default function WorkersPage() {
       ) : (
         <>
           <WorkersTable workers={visibleWorkers ?? null} showPay={showPay} onEdit={openForm} />
-          <WorkersList workers={visibleWorkers ?? null} showPay={showPay} onEdit={openForm} />
+          <WorkersList workers={visibleWorkers ?? null} showPay={showPay} />
         </>
       )}
 

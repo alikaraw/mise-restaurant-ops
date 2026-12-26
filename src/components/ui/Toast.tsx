@@ -42,7 +42,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {/* role="status": screen readers announce the message without moving focus */}
       <div
         role="status"
-        className="pointer-events-none fixed inset-x-4 bottom-5 z-60 flex justify-center lg:inset-x-0"
+        // On phones, a page with a fixed bar at the bottom (data-bottom-bar) pushes the toast above it
+        className="pointer-events-none fixed inset-x-4 bottom-5 z-60 flex justify-center max-lg:in-[main:has([data-bottom-bar])]:bottom-28 lg:inset-x-0"
       >
         {toast && (
           <div

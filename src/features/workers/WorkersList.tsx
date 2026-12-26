@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import UserAvatar from '../../components/ui/UserAvatar'
 import { PayAmount, StatusPill } from './WorkerBadges'
 import type { WorkerWithPay } from './workersApi'
@@ -6,11 +7,10 @@ type WorkersListProps = {
   /** null = still loading (shows 5 skeleton cards) */
   workers: WorkerWithPay[] | null
   showPay: boolean
-  onEdit: (worker: WorkerWithPay) => void
 }
 
-/** Below lg: a list of cards instead of the table. The whole card is a button that opens the form. */
-export default function WorkersList({ workers, showPay, onEdit }: WorkersListProps) {
+/** Below lg: a list of cards instead of the table. The whole card opens the worker's page (editing is there). */
+export default function WorkersList({ workers, showPay }: WorkersListProps) {
   if (workers === null) {
     return (
       <ul aria-hidden className="flex flex-col gap-2.5 lg:hidden">
@@ -25,9 +25,8 @@ export default function WorkersList({ workers, showPay, onEdit }: WorkersListPro
     <ul className="flex flex-col gap-2.5 lg:hidden">
       {workers.map((worker) => (
         <li key={worker.id}>
-          <button
-            type="button"
-            onClick={() => onEdit(worker)}
+          <Link
+            to={`/workers/${worker.id}`}
             className="flex w-full items-center gap-3 rounded-[14px] border border-divider bg-surface px-3.5 py-3 text-start font-body hover:bg-cream focus-visible:outline-2 focus-visible:outline-brand-green"
           >
             <UserAvatar name={worker.display_name} size={44} muted={!worker.active} />
@@ -41,7 +40,7 @@ export default function WorkersList({ workers, showPay, onEdit }: WorkersListPro
               {showPay && worker.pay && <PayAmount pay={worker.pay} />}
               <StatusPill active={worker.active} small />
             </span>
-          </button>
+          </Link>
         </li>
       ))}
     </ul>

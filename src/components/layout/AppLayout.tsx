@@ -8,6 +8,8 @@ import Sidebar from './Sidebar'
  * The app shell around every signed-in page.
  * lg and up: fixed sidebar. Below lg: top bar + the same sidebar inside a drawer.
  * The page itself is shown in place of <Outlet />.
+ * Scrolling: from lg only the content column scrolls, so its scrollbar never moves the sidebar.
+ * Below lg the whole window scrolls, so the phone browser can hide its address bar.
  */
 export default function AppLayout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -43,13 +45,14 @@ export default function AppLayout() {
   }
 
   return (
-    <div className="flex min-h-dvh bg-cream font-body text-ink">
+    <div className="flex min-h-dvh bg-cream font-body text-ink lg:h-dvh lg:overflow-hidden">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 border-e border-divider bg-surface lg:block">
+      <aside className="hidden h-full w-[264px] shrink-0 border-e border-divider bg-surface lg:block">
         <Sidebar />
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      {/* scrollbar-gutter keeps the space for the scrollbar even on short pages, so nothing jumps */}
+      <div className="flex min-w-0 flex-1 flex-col lg:overflow-y-auto lg:[scrollbar-gutter:stable]">
         <MobileTopBar isMenuOpen={isMenuOpen} onMenuClick={() => setIsMenuOpen(true)} />
 
         <main className="flex-1 px-4 py-6 lg:px-12 lg:py-10">

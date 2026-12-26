@@ -5,7 +5,9 @@ import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import PlaceholderPage from './pages/PlaceholderPage'
 import RequestsPage from './pages/RequestsPage'
+import SchedulePage from './pages/SchedulePage'
 import TipsPage from './pages/TipsPage'
+import WorkerDetailsPage from './pages/WorkerDetailsPage'
 import WorkersPage from './pages/WorkersPage'
 
 export default function App() {
@@ -22,7 +24,8 @@ export default function App() {
             <Route element={<ProtectedRoute roles={['owner']} />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/workers" element={<WorkersPage />} />
-              <Route path="/schedule" element={<PlaceholderPage title="לוח עבודה" />} />
+              <Route path="/workers/:id" element={<WorkerDetailsPage />} />
+              <Route path="/schedule" element={<SchedulePage />} />
               <Route path="/tips" element={<TipsPage />} />
               <Route path="/reports" element={<PlaceholderPage title="דוחות" />} />
               <Route path="/menu" element={<PlaceholderPage title="תפריט ומחירים" />} />

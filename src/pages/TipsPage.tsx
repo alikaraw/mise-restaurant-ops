@@ -1,11 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import Alert from '../components/ui/Alert'
+import Button from '../components/ui/Button'
 import { useToast } from '../components/ui/Toast'
 import RecentTips from '../features/tips/RecentTips'
+import ClosedDayNotice from '../features/tips/ClosedDayNotice'
+import WorkerPickerSheet from '../features/tips/WorkerPickerSheet'
 import TipSheet, { type TipSheetMode } from '../features/tips/TipSheet'
 import TipsHeader, { TipsTotalCard } from '../features/tips/TipsHeader'
 import type { Tip } from '../features/tips/tipsApi'
 import { useDayTips } from '../features/tips/useDayTips'
+import { useShiftWorkers } from '../features/tips/useShiftWorkers'
 import WorkerTipGrid, { type WorkerTotals } from '../features/tips/WorkerTipGrid'
 import { listWorkers, type Worker } from '../features/workers/workersApi'
 import { todayInIsrael } from '../lib/dates'
@@ -20,6 +24,7 @@ export default function TipsPage() {
   const { tips, loadError, add, updateAmount, remove, restore } = useDayTips(day)
   const [workers, setWorkers] = useState<Worker[] | null>(null) // all workers, also inactive (for old tips' names)
   const [workersError, setWorkersError] = useState<string>()
+  const [isPickerOpen, setIsPickerOpen] = useState(false)
   const [sheet, setSheet] = useState<SheetState>({ open: false, mode: null, key: 0 })
   const [highlightedId, setHighlightedId] = useState<string | null>(null)
 
@@ -30,14 +35,7 @@ export default function TipsPage() {
   }, [])
 
   const workersById = useMemo(() => new Map((workers ?? []).map((worker) => [worker.id, worker])), [workers])
-  // For now: every active worker. Once the Schedule exists: only those marked "עבד" on this day.
-  const shiftWorkers = useMemo(
-    () =>
-      workers
-        ?.filter((worker) => worker.active)
-        .sort((a, b) => a.display_name.localeCompare(b.display_name, 'he')) ?? null,
-    [workers],
-  )
+  const { shiftWorkers, otherWorkers, isClosed } = useShiftWorkers(day, workers)
 
   // Per-worker sum and count, and the day's total.
   const totals: WorkerTotals = new Map()
@@ -103,7 +101,7 @@ export default function TipsPage() {
     if (worker) openSheet({ kind: 'edit', worker, tip })
   }
 
-  const counts = { totalAgorot, tipCount: tips?.length ?? 0, workerCount: shiftWorkers?.length ?? 0 }
+  const counts = { totalAgorot, tipCount: tips?.length ?? 0, workerCount: isClosed ? 0 : (shiftWorkers?.length ?? 0) }
 
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
@@ -114,7 +112,20 @@ export default function TipsPage() {
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-6">
         <div className="flex flex-col gap-4 lg:gap-3">
           <TipsTotalCard {...counts} />
-          <WorkerTipGrid workers={shiftWorkers} totals={totals} onAdd={(worker) => openSheet({ kind: 'add', worker })} />
+          {isClosed ? (
+            <ClosedDayNotice />
+          ) : (
+            <WorkerTipGrid
+              workers={shiftWorkers}
+              totals={totals}
+              onAdd={(worker) => openSheet({ kind: 'add', worker })}
+            />
+          )}
+          {!isClosed && otherWorkers.length > 0 && (
+            <Button variant="neutral" onClick={() => setIsPickerOpen(true)}>
+              עובד שלא מופיע ברשימה
+            </Button>
+          )}
         </div>
 
         <RecentTips
@@ -126,6 +137,15 @@ export default function TipsPage() {
         />
       </div>
 
+      <WorkerPickerSheet
+        open={isPickerOpen}
+        workers={otherWorkers}
+        onClose={() => setIsPickerOpen(false)}
+        onPick={(worker) => {
+          setIsPickerOpen(false)
+          openSheet({ kind: 'add', worker })
+        }}
+      />
       <TipSheet
         key={sheet.key}
         open={sheet.open}
